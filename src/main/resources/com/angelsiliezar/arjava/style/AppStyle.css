@@ -1,0 +1,150 @@
+.background{
+    -fx-background-color: #f0f4f8;
+
+}
+
+Label{
+    -fx-text-fill: #3a4a5a;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+.label-title{
+    -fx-font-size: 35px;
+}
+
+.button{
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-text-align: center;
+
+}
+.button-action{
+    -fx-background-color: #48E;
+    -fx-text-fill: #f0f4f8;
+    -fx-background-radius: 40px;
+    -fx-font-size: 30px;
+    -fx-border-color: #4182E3;
+    -fx-border-radius: 40px;
+    -fx-border-width: 3.4px
+}
+
+.button:hover{
+    -fx-opacity: 0.8;
+    -fx-translate-y: -2px;
+}
+
+#img-kinal,.button-action, .background-action, .menu-button{
+    -fx-effect: dropshadow(gaussian,#032975,20,0.01,0,0);
+}
+
+.background-action{
+    -fx-background-color: #48e;
+    -fx-background-radius: 80px 0 0 80px;
+}
+
+TextField, .spinner .text-field{
+    -fx-background-color: transparent;
+    -fx-border-color: #f0f4f8;
+    -fx-border-width: 0 0 4px 0;
+    -fx-prompt-text-fill:  derive(-fx-control-inner-background, -20%);
+    -fx-font-size: 20px;
+    -fx-text-fill: #fff;
+}
+
+.label-action{
+    -fx-text-fill: #f0f4f8;
+}
+
+.menu-button {
+    -fx-background-color: #48E;
+    -fx-background-radius: 10px;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-cursor: hand;
+    -fx-border-color: #4182E3;
+}
+.context-menu {
+    -fx-background-color: #48E;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+}
+.menu-button .label {
+    -fx-text-fill: white;
+}
+
+#img-marker-container{
+    -fx-border-width: 20px;
+    -fx-border-color: #f0f4f8;
+    -fx-padding: 5px;
+}
+
+.spinner {
+    -fx-background-color: #48E;
+    -fx-background-radius: 10px;
+    -fx-border-color: #4182E3;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-padding: 5px;
+}
+
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #48E;
+    -fx-padding: 5px;
+    -fx-cursor: hand;
+}
+
+.spinner .increment-arrow,
+.spinner .decrement-arrow {
+    -fx-background-color: white;
+}
+
+.spinner {
+    -fx-effect: dropshadow(gaussian, #032975, 20, 0.01, 0, 0);
+}
+
+.button {
+}
+
+.button-option Region{
+    -fx-background-color: #fff;
+    -fx-min-height: 20px;
+    -fx-min-width: 20px;
+    -fx-pref-height: 80px;
+    -fx-pref-width: 80px;
+}
+
+.button-option {
+    -fx-background-color: #2D41A8;
+    -fx-text-fill: #fff;
+    -fx-background-radius: 40px;
+    -fx-font-size: 1.5em;
+}
+
+#button-create{
+    -fx-shape: "M21.414 5H17V.586zM22 7v17H2V3a3 3 0 0 1 3-3h10v7zm-6 7h-3v-3h-2v3H8v2h3v3h2v-3h3z";
+}
+
+#button-calibrate{
+    -fx-shape: "M0 6V5c0-2.757 2.243-5 5-5h2.528c.463 0 .927.109 1.341.316l3.156 1.578c.138.069.293.105.447.105H19a5.01 5.01 0 0 1 4.899 4H0Zm24 11.5v3c0 1.93-1.57 3.5-3.5 3.5h-5c-1.93 0-3.5-1.57-3.5-3.5v-3a3.497 3.497 0 0 1 2.925-3.442l.775-1.166A2.001 2.001 0 0 1 17.365 12h1.268c.67 0 1.295.335 1.665.892l.775 1.166a3.497 3.497 0 0 1 2.925 3.442ZM20 19a2 2 0 1 0-3.999-.001A2 2 0 0 0 20 19Zm-10 1.5v-3a5.473 5.473 0 0 1 3.68-5.181l.355-.534A3.992 3.992 0 0 1 17.366 10h1.268c1.342 0 2.587.667 3.331 1.785l.355.534a5.465 5.465 0 0 1 1.68.958V8H0v9c0 2.757 2.243 5 5 5h5.213A5.464 5.464 0 0 1 10 20.5Z";
+}
+
+#button-configure{
+    -fx-shape: "M34.283 384c17.646 30.626 56.779 41.148 87.405 23.502l.062-.036 9.493-5.483A191.51 191.51 0 0 0 192 437.055V448c0 35.346 28.654 64 64 64s64-28.654 64-64v-10.944a191.494 191.494 0 0 0 60.757-35.115l9.536 5.504c30.633 17.673 69.794 7.167 87.467-23.467 17.673-30.633 7.167-69.794-23.467-87.467l-9.472-5.461a194.15 194.15 0 0 0 0-70.187l9.472-5.461c30.633-17.673 41.14-56.833 23.467-87.467-17.673-30.633-56.833-41.14-87.467-23.467l-9.493 5.483A191.518 191.518 0 0 0 320 74.944V64c0-35.346-28.654-64-64-64s-64 28.654-64 64v10.944a191.494 191.494 0 0 0-60.757 35.115l-9.536-5.525C91.073 86.86 51.913 97.367 34.24 128s-7.167 69.794 23.467 87.467l9.472 5.461a194.15 194.15 0 0 0 0 70.187l-9.472 5.461C27.158 314.296 16.686 353.38 34.283 384zM256 170.667c47.128 0 85.333 38.205 85.333 85.333S303.128 341.333 256 341.333 170.667 303.128 170.667 256s38.205-85.333 85.333-85.333z";
+}
+
+#hiperlink{
+    -fx-text-fill: #0000EE;
+    -fx-underline: true;
+    -fx-text-decoration: none;
+    -fx-border-color: transparent;
+}
+
+#hiperlink:hover{
+    -fx-text-fill: #0f0f68;
+}

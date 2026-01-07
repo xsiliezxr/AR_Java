@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="background-action" stylesheets="@../style/AppStyle.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.angelsiliezar.arjava.controller.ConfigurationController">
+   <center>
+      <VBox alignment="CENTER" spacing="60.0" styleClass="conteiner">
+         <children>
+            <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label styleClass="label-action" text="Cámara:" />
+                  <TextField fx:id="txtCamera" promptText="Número de cámara" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets left="175.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <VBox.margin>
+                  <Insets left="40.0" right="40.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label styleClass="label-action" text="Tamaño del marcador:" />
+                  <TextField fx:id="txtSize" promptText="tamaño en metros" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets left="5.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <VBox.margin>
+                  <Insets left="40.0" right="40.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" prefWidth="1120.0" spacing="50.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <MenuButton maxHeight="-Infinity" maxWidth="1.7976931348623157E308" mnemonicParsing="false" popupSide="RIGHT" style="-fx-text-fill: white;" styleClass="backgroundChoicBox" text="Diccionarios" textFill="WHITE" HBox.hgrow="ALWAYS">
+                     <items>
+                        <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="7X7  0-249" />
+                        <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="6X6  0-249" />
+                        <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="5X5  0-249" />
+                        <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="4X4  0-249" />
+                     </items>
+                     <HBox.margin>
+                        <Insets left="330.0" />
+                     </HBox.margin>
+                  </MenuButton>
+               </children>
+               <VBox.margin>
+                  <Insets left="40.0" right="40.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label styleClass="label-action" text="Calibración:" />
+                  <TextField fx:id="txtPathCalibration" promptText="Ruta" text="C:\Users\Informatica\Documents\NetBeansProjects\ExpoKinal_2025\assets\Calibration\honor\calibracion.txt" HBox.hgrow="ALWAYS">
+                     <HBox.margin>
+                        <Insets left="125.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+               <VBox.margin>
+                  <Insets left="40.0" right="40.0" />
+               </VBox.margin>
+            </HBox>
+            <Button mnemonicParsing="false" onAction="#setup" styleClass="button-action" text="Configurar" />
+         </children>
+         <padding>
+            <Insets bottom="20.0" />
+         </padding>
+      </VBox>
+   </center>
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button mnemonicParsing="false" onAction="#close" prefHeight="58.0" prefWidth="75.0" text="&lt;" />
+         </children>
+         <BorderPane.margin>
+            <Insets left="30.0" top="20.0" />
+         </BorderPane.margin>
+      </HBox>
+   </top>
+</BorderPane>

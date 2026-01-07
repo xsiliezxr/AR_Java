@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="root" prefHeight="723.0" prefWidth="1365.0" styleClass="background" stylesheets="@../style/AppStyle.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.angelsiliezar.arjava.controller.MainController">
+   <bottom>
+      <VBox prefHeight="163.0" prefWidth="1368.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" spacing="10.0" VBox.vgrow="ALWAYS">
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <children>
+                  <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#performAction" styleClass="button-option" text="Crear Marcador" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <Region id="button-create" prefHeight="200.0" prefWidth="200.0" />
+                     </graphic>
+                  </Button>
+                  <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#performAction" styleClass="button-option" text="Calibrar Cámara" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <Region id="button-calibrate" prefHeight="200.0" prefWidth="200.0" />
+                     </graphic>
+                  </Button>
+                  <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#performAction" styleClass="button-option" text="Ajustes" HBox.hgrow="ALWAYS">
+                     <graphic>
+                        <Region id="button-configure" prefHeight="200.0" prefWidth="200.0" />
+                     </graphic>
+                  </Button>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="90.0" right="90.0" />
+               </padding>
+            </HBox>
+            <HBox VBox.vgrow="ALWAYS" />
+            <HBox alignment="CENTER">
+               <children>
+                  <Hyperlink id="hiperlink" onAction="#openGitHub" text="\@Angel Siliezar">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Hyperlink>
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets top="20.0" />
+         </padding>
+      </VBox>
+   </bottom>
+   <center>
+      <GridPane fx:id="gridApps" hgap="35.0" prefWidth="1461.0" vgap="35.0" BorderPane.alignment="CENTER">
+        <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Button fx:id="btn1" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" prefHeight="50.0" prefWidth="252.0" styleClass="button-action" text="Identificar&#10;Marcadores" textAlignment="CENTER" GridPane.rowIndex="2" />
+            <Button fx:id="btn2" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" prefHeight="33.0" prefWidth="251.0" styleClass="button-action" text="Acoplar&#10;Imágenes" textAlignment="CENTER" GridPane.rowIndex="1" />
+            <Button fx:id="btn3" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" onAction="#showDetect" styleClass="button-action" text="Acoplar&#10;Gifs" textAlignment="CENTER" />
+            <Button fx:id="btn4" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" styleClass="button-action" text="Mostrar&#10;Ejes 3D" textAlignment="CENTER" GridPane.columnIndex="1" />
+            <Button fx:id="btn6" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" styleClass="button-action" text="Dibujar&#10;Modelos específicos" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+            <Button fx:id="btn10" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" styleClass="button-action" text="Realidad&#10;Aumentada" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+            <HBox alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="1">
+               <children>
+                  <ImageView fitHeight="180.0" fitWidth="213.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../image/logo.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </HBox>
+            <Button fx:id="btn5" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" styleClass="button-action" text="Dibujar&#10;Cubos" textAlignment="CENTER" GridPane.columnIndex="2" />
+            <HBox alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="2">
+               <children>
+                  <Label prefHeight="73.0" prefWidth="254.0" style="-fx-text-fill: #2D41A8; -fx-font-size: 3em;" text="SubProgramas" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="40.0" left="90.0" right="90.0" top="40.0" />
+         </padding>
+      </GridPane>
+   </center>
+</BorderPane>
