@@ -37,3 +37,27 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Java Crash Logs (Común con OpenCV/JME) ###
+hs_err_pid*
+replay_pid*
+
+### Logs Generales ###
+*.log
+
+### Windows (Ya tienes Mac, falta este) ###
+Thumbs.db
+Desktop.ini
+
+### Maven (Archivos generados extra) ###
+dependency-reduced-pom.xml
+
+### Archivos 3D (Opcional) ###
+# Si usas Blender para tus modelos, ignora los backups
+*.blend1
+*.blend2
+
+### Configuración Local ###
+# Si decides guardar tu json de ajustes en la raíz durante pruebas
+config.json
+user-settings.json
