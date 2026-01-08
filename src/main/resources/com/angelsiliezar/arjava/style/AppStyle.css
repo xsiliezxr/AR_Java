@@ -27,7 +27,7 @@ Label{
     -fx-font-size: 30px;
     -fx-border-color: #4182E3;
     -fx-border-radius: 40px;
-    -fx-border-width: 3.4px
+    -fx-border-width: 3.4px;
 }
 
 .button:hover{
@@ -35,13 +35,14 @@ Label{
     -fx-translate-y: -2px;
 }
 
-#img-kinal,.button-action, .background-action, .menu-button{
+#img-logo,.button-action, .background-action, .menu-button{
     -fx-effect: dropshadow(gaussian,#032975,20,0.01,0,0);
 }
 
 .background-action{
     -fx-background-color: #48e;
     -fx-background-radius: 80px 0 0 80px;
+    -fx-padding: 1em 3em;
 }
 
 TextField, .spinner .text-field{
@@ -147,4 +148,13 @@ TextField, .spinner .text-field{
 
 #hiperlink:hover{
     -fx-text-fill: #0f0f68;
+}
+
+#button-close{
+    -fx-background-color: #0f0f68;
+    -fx-pref-height: 45px;
+    -fx-pref-width: 45px;
+    -fx-max-width: 45px;
+    -fx-max-height: 45px;
+    -fx-shape: "M0 12A12 12 0 1 0 12 0 12.013 12.013 0 0 0 0 12Zm14.535-5.707 3.586 3.586a3 3 0 0 1 0 4.243l-3.586 3.585-.025.024a1 1 0 1 1-1.389-1.438L16.414 13 6 13.007a1 1 0 1 1 0-2L16.413 11l-3.292-3.293a1 1 0 1 1 1.414-1.414Z";
 }

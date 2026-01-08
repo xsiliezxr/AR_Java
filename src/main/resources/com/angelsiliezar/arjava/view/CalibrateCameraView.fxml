@@ -1,97 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
 
-<BorderPane prefHeight="557.0" prefWidth="1248.0" styleClass="background-action" stylesheets="@../style/AppStyle.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.angelsiliezar.arjava.controller.CalibrateCameraController">
+<BorderPane prefHeight="574.0" prefWidth="1075.0" styleClass="background-action" stylesheets="@../style/AppStyle.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.angelsiliezar.arjava.controller.CalibrateCameraController">
    <center>
-      <VBox alignment="CENTER" spacing="50.0" styleClass="conteiner" stylesheets="@../resource/style/MainStyle.css">
+      <GridPane>
+         <columnConstraints>
+            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" vgrow="ALWAYS" />
+            <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" vgrow="ALWAYS" />
+            <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" vgrow="ALWAYS" />
+         </rowConstraints>
          <children>
-            <HBox alignment="CENTER" styleClass="hbox-category">
-               <VBox.margin>
-                  <Insets left="20.0" right="20.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
-               <children>
-                  <Label prefHeight="30.0" prefWidth="272.0" styleClass="label-action" text="Número de esquinas:" HBox.hgrow="ALWAYS" />
-                  <TextField fx:id="txtCorners" maxWidth="1.7976931348623157E308" promptText="Esquinas interiores (En formato (Largo,Ancho) )" HBox.hgrow="ALWAYS">
-                     <HBox.margin>
-                        <Insets left="55.0" />
-                     </HBox.margin>
-                  </TextField>
-               </children>
-               <VBox.margin>
-                  <Insets left="40.0" right="40.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
-               <children>
-                  <Label styleClass="label-action" text="Tamaño:" HBox.hgrow="ALWAYS" />
-                  <TextField fx:id="txtSize" promptText="Metros" HBox.hgrow="ALWAYS">
-                     <HBox.margin>
-                        <Insets left="220.0" />
-                     </HBox.margin>
-                  </TextField>
-               </children>
-               <VBox.margin>
-                  <Insets left="40.0" right="40.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
-               <children>
-                  <Label prefHeight="36.0" prefWidth="236.0" styleClass="label-action" text="Imagenes:" HBox.hgrow="ALWAYS" />
-                  <TextField fx:id="txtPathImages" maxWidth="1.7976931348623157E308" promptText="Ruta" text="C:\Users\Informatica\Documents\NetBeansProjects\ExpoKinal_2025\assets\Calibration\honor\" HBox.hgrow="ALWAYS">
-                     <HBox.margin>
-                        <Insets left="85.0" />
-                     </HBox.margin>
-                  </TextField>
-               </children>
-               <VBox.margin>
-                  <Insets left="40.0" right="40.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox alignment="CENTER_LEFT">
-               <children>
-                  <Label styleClass="label-action" text="Almacenamiento:" HBox.hgrow="ALWAYS" />
-                  <TextField fx:id="txtPathSave" maxWidth="1.7976931348623157E308" promptText="Ruta" text="C:\Users\Informatica\Documents\NetBeansProjects\ExpoKinal_2025\assets\Calibration\honor\" HBox.hgrow="ALWAYS">
-                     <HBox.margin>
-                        <Insets left="105.0" />
-                     </HBox.margin>
-                  </TextField>
-               </children>
-               <VBox.margin>
-                  <Insets left="40.0" right="40.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox alignment="CENTER">
-               <children>
-                  <Button mnemonicParsing="false" onAction="#calibrate" styleClass="button-action" text="Calibrar">
-                     <HBox.margin>
-                        <Insets bottom="20.0" />
-                     </HBox.margin>
-                  </Button>
-               </children>
-               <VBox.margin>
-                  <Insets left="40.0" right="40.0" />
-               </VBox.margin>
-            </HBox>
+            <Label styleClass="label-action" text="Número de esquinas:" />
+            <TextField fx:id="txtCorners" maxWidth="1.7976931348623157E308" promptText="7,9" GridPane.columnIndex="1" />
+            <Label styleClass="label-action" text="Tamaño:" GridPane.rowIndex="1" />
+            <TextField fx:id="txtSize" promptText="0.015" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label styleClass="label-action" text="Imagenes:" GridPane.rowIndex="2" />
+            <TextField fx:id="txtPathImages" maxWidth="1.7976931348623157E308" promptText="Ruta" GridPane.columnIndex="1" GridPane.rowIndex="2" />
          </children>
-      </VBox>
+      </GridPane>
    </center>
-   <top>
-      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <children>
-            <Button mnemonicParsing="false" onAction="#close" prefHeight="58.0" prefWidth="75.0" text="&lt;" />
-         </children>
-         <BorderPane.margin>
-            <Insets left="30.0" top="20.0" />
-         </BorderPane.margin>
-      </HBox>
-   </top>
+   <bottom>
+      <Button mnemonicParsing="false" onAction="#calibrate" styleClass="button-action" text="Calibrar" BorderPane.alignment="CENTER" />
+   </bottom>
 </BorderPane>

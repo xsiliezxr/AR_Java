@@ -6,97 +6,56 @@
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.Spinner?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane fx:id="root" prefHeight="769.0" prefWidth="1265.0" styleClass="background-action" stylesheets="@../style/AppStyle.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.angelsiliezar.arjava.controller.CreateMarkerController">
+
+<BorderPane fx:id="root" styleClass="background-action" stylesheets="@../style/AppStyle.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.angelsiliezar.arjava.controller.CreateMarkerController">
    <center>
       <HBox>
          <children>
-            <VBox alignment="CENTER_LEFT" spacing="60.0" stylesheets="@../resource/style/MainStyle.css" HBox.hgrow="ALWAYS">
+            <GridPane alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
+               <columnConstraints>
+                  <ColumnConstraints />
+                  <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                  <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="10.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
                <children>
-                  <HBox alignment="CENTER">
-                     <VBox.margin>
-                        <Insets left="20.0" right="20.0" />
-                     </VBox.margin>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
-                     <children>
-                        <Label styleClass="label-action" text="ID:" />
-                        <Spinner fx:id="spId" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
-                           <HBox.margin>
-                              <Insets left="180.0" />
-                           </HBox.margin>
-                        </Spinner>
-                     </children>
-                     <VBox.margin>
-                        <Insets left="40.0" right="40.0" />
-                     </VBox.margin>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
-                     <children>
-                        <Label styleClass="label-action" text="Tamaño:" HBox.hgrow="ALWAYS" />
-                        <Spinner fx:id="spSize" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS">
-                           <HBox.margin>
-                              <Insets left="110.0" />
-                           </HBox.margin>
-                        </Spinner>
-                     </children>
-                     <VBox.margin>
-                        <Insets left="40.0" right="40.0" />
-                     </VBox.margin>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
-                     <children>
-                        <MenuButton maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" popupSide="RIGHT" styleClass="backgroundChoicBox" text="Diccionarios" textFill="WHITE" HBox.hgrow="ALWAYS">
-                           <items>
-                              <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="7X7  0-249" />
-                              <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="6X6  0-249" />
-                              <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="5X5  0-249" />
-                              <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="4X4  0-249" />
-                           </items>
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
-                        </MenuButton>
-                     </children>
-                     <VBox.margin>
-                        <Insets left="40.0" right="40.0" />
-                     </VBox.margin>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" VBox.vgrow="ALWAYS">
-                     <children>
-                        <Label styleClass="label-action" text="Almacenamiento:" HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="txtPathSave" maxWidth="1.7976931348623157E308" promptText="Ruta" text="C:\Users\Informatica\Documents\NetBeansProjects\ExpoKinal_2025\assets\Markers\" HBox.hgrow="ALWAYS">
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
-                        </TextField>
-                     </children>
-                     <VBox.margin>
-                        <Insets left="40.0" right="40.0" />
-                     </VBox.margin>
-                  </HBox>
+                  <Spinner fx:id="spId" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2" />
+                  <MenuButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" popupSide="RIGHT" text="6X6" textFill="WHITE" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                     <items>
+                        <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="7X7" />
+                        <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="6X6 " />
+                        <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="5X5" />
+                        <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="4X4" />
+                     </items>
+                  </MenuButton>
+                  <Label text="Código:" GridPane.columnIndex="1" />
+                  <Label text="Tamaño (PX):" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Diccionario:" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Spinner fx:id="spSize" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                </children>
-               <padding>
-                  <Insets bottom="20.0" />
-               </padding>
-            </VBox>
+               <HBox.margin>
+                  <Insets top="10.0" />
+               </HBox.margin>
+            </GridPane>
             <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
                <children>
                   <Label styleClass="label-action" text="MARCADOR:" />
                   <AnchorPane id="img-marker-container" maxHeight="-Infinity" maxWidth="-Infinity">
                      <children>
-                        <ImageView fx:id="imgMarker" fitHeight="289.0" fitWidth="401.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                           <image>
-                              <Image url="file:/J:/ExpoKinal_2025/assets/Markers/0.png" />
-                           </image>
-                        </ImageView>
+                        <ImageView fx:id="imgMarker" fitHeight="289.0" fitWidth="401.0" pickOnBounds="true" preserveRatio="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                      </children>
                   </AnchorPane>
                </children>
@@ -104,24 +63,10 @@
          </children>
       </HBox>
    </center>
-   <top>
-      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <BorderPane.margin>
-            <Insets left="30.0" top="20.0" />
-         </BorderPane.margin>
-         <children>
-            <Button mnemonicParsing="false" onAction="#close" prefHeight="58.0" prefWidth="75.0" text="&lt;" />
-         </children>
-      </HBox>
-   </top>
    <bottom>
       <HBox alignment="CENTER" BorderPane.alignment="CENTER">
          <children>
-            <Button mnemonicParsing="false" onAction="#save" styleClass="button-action" text="GUARDAR">
-               <HBox.margin>
-                  <Insets bottom="20.0" />
-               </HBox.margin>
-            </Button>
+            <Button mnemonicParsing="false" onAction="#save" styleClass="button-action" text="GUARDAR" />
          </children>
       </HBox>
    </bottom>
