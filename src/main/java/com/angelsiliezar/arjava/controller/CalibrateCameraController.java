@@ -70,6 +70,13 @@ public class CalibrateCameraController implements Initializable {
     public void calibrate() {
         Mat cameraMatrix = new Mat();
         Mat distCoeffs = new Mat();
+        rvecs = new ArrayList<>();
+        tvecs = new ArrayList<>();
+        points3D = new MatOfPoint3f();
+        objectPoints = new ArrayList<>();
+        objPointsList = new ArrayList<>();
+        imgPointsList = new ArrayList<>();
+        cornersMat = new MatOfPoint2f();
 
         if (!validateCorners()) return;
         if (!validateSize()) return;
