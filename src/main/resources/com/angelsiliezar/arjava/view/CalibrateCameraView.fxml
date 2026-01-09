@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 
 <BorderPane prefHeight="574.0" prefWidth="1075.0" styleClass="background-action" stylesheets="@../style/AppStyle.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.angelsiliezar.arjava.controller.CalibrateCameraController">
@@ -26,7 +27,12 @@
             <Label styleClass="label-action" text="Tamaño:" GridPane.rowIndex="1" />
             <TextField fx:id="txtSize" promptText="0.015" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Label styleClass="label-action" text="Imagenes:" GridPane.rowIndex="2" />
-            <TextField fx:id="txtPathImages" maxWidth="1.7976931348623157E308" promptText="Ruta" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <HBox alignment="CENTER_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2">
+               <children>
+                  <TextField fx:id="txtPathCalibration" editable="false" maxWidth="1.7976931348623157E308" promptText="Ruta" HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#searchDirectory" style="-fx-font-size: 1.5em; -fx-background-radius: 10; -fx-border-radius: 10;" styleClass="button-action" text="Buscar" />
+               </children>
+            </HBox>
          </children>
       </GridPane>
    </center>
