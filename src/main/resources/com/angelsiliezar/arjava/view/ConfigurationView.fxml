@@ -29,7 +29,7 @@
             <TextField fx:id="txtCamera" promptText="1" GridPane.columnIndex="1" />
             <Label styleClass="label-action" text="Tamaño del marcador:" GridPane.rowIndex="1" />
             <TextField fx:id="txtSize" promptText="0.015" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <MenuButton maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" popupSide="RIGHT" prefHeight="48.0" prefWidth="383.0" style="-fx-text-fill: white;" styleClass="backgroundChoicBox" text="6X6" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <MenuButton fx:id="mbtnDictionary" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" popupSide="RIGHT" prefHeight="48.0" prefWidth="383.0" style="-fx-text-fill: white;" styleClass="backgroundChoicBox" text="6X6" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
                <items>
                   <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="7X7" />
                   <MenuItem mnemonicParsing="false" onAction="#selectDictionary" text="6X6" />
@@ -41,7 +41,7 @@
             <HBox alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="3">
                <children>
                   <TextField fx:id="txtPathCalibration" editable="false" promptText="Ruta" HBox.hgrow="ALWAYS" />
-                  <Button mnemonicParsing="false" style="-fx-font-size: 1.5em; -fx-background-radius: 10; -fx-border-radius: 10;" styleClass="button-action" text="Buscar" />
+                  <Button mnemonicParsing="false" onAction="#searchFile" style="-fx-font-size: 1.5em; -fx-background-radius: 10; -fx-border-radius: 10;" styleClass="button-action" text="Buscar" />
                </children>
             </HBox>
             <Label styleClass="label-action" text="Diccionario:" GridPane.rowIndex="2" />
