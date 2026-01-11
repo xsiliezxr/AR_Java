@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 
-<BorderPane prefHeight="574.0" prefWidth="1075.0" styleClass="background-action" stylesheets="@../style/AppStyle.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.angelsiliezar.arjava.controller.CalibrateCameraController">
+<BorderPane prefHeight="574.0" prefWidth="1075.0" styleClass="background-action" stylesheets="@../style/AppStyle.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.angelsiliezar.arjava.controller.CalibrateCameraController">
    <center>
       <GridPane>
          <columnConstraints>

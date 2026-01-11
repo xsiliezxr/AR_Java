@@ -1,14 +1,13 @@
 package com.angelsiliezar.arjava.controller;
 
 import com.angelsiliezar.arjava.model.CalibrationData;
-import com.angelsiliezar.arjava.util.CustomAlert;
+import com.angelsiliezar.arjava.util.AlertUtils;
+import com.angelsiliezar.arjava.util.FileUtils;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextField;
-import javafx.stage.DirectoryChooser;
-import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import org.opencv.calib3d.Calib3d;
 import org.opencv.core.*;
@@ -34,29 +33,20 @@ public class CalibrateCameraController implements Initializable {
     @FXML
     private TextField txtSize, txtCorners, txtPathCalibration;
 
-    private File directoryImages;
-
     private Size patternSize;
     private double squareSize;
     private File[] files;
-    private ArrayList<Mat> rvecs;
-    private ArrayList<Mat> tvecs;
-    private MatOfPoint3f points3D ;
+    private MatOfPoint3f points3D;
     private List<Point3> objectPoints;
     private List<Mat> objPointsList;
     private List<Mat> imgPointsList;
-    private MatOfPoint2f cornersMat ;
+    private MatOfPoint2f cornersMat;
     // Criterio
     private final TermCriteria criteria = new TermCriteria(TermCriteria.EPS + TermCriteria.MAX_ITER, 30, 0.001);
 
 
-    // aceptar solo imgs .jpg o .jpeg
-    private final FilenameFilter jpegFilter = new FilenameFilter() {
-        @Override
-        public boolean accept(File dir, String name) {
-            return name.toLowerCase().endsWith(".jpg") || name.toLowerCase().endsWith(".jpeg");
-        }
-    };
+    // aceptar solo imágenes .jpg o .jpeg
+    private final FilenameFilter jpegFilter = (dir, name) -> name.toLowerCase().endsWith(".jpg") || name.toLowerCase().endsWith(".jpeg");
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -64,14 +54,14 @@ public class CalibrateCameraController implements Initializable {
     }
 
     /*
-     * Llamado al dar click en el boton "calibrar"
+     * Llamado al dar clic en el boton "calibrar"
      * */
 
     public void calibrate() {
         Mat cameraMatrix = new Mat();
         Mat distCoeffs = new Mat();
-        rvecs = new ArrayList<>();
-        tvecs = new ArrayList<>();
+        ArrayList<Mat> rvecs = new ArrayList<>();
+        ArrayList<Mat> tvecs = new ArrayList<>();
         points3D = new MatOfPoint3f();
         objectPoints = new ArrayList<>();
         objPointsList = new ArrayList<>();
@@ -83,7 +73,7 @@ public class CalibrateCameraController implements Initializable {
 
         convertPoints();
 
-        // Obtener la primer imagen
+        // Obtener la primera imagen
         Mat firstImage = Imgcodecs.imread(files[0].getAbsolutePath());
         // obtener el tamaño de esa imagen
         Size imageSize = new Size(firstImage.width(), firstImage.height());
@@ -136,9 +126,9 @@ public class CalibrateCameraController implements Initializable {
             FileWriter writer = new FileWriter(path);
             writer.write(json);
             writer.close();
-            CustomAlert.showInfoAlert("CALIBRACIÓN GUARDADA", "La calibración se ha guardado correctamente en:\n" + path);
+            AlertUtils.showInfoAlert("CALIBRACIÓN GUARDADA", "La calibración se ha guardado correctamente en:\n" + path);
         } catch (IOException e) {
-            CustomAlert.showErrorAlert("ERROR AL GUARDAR LA CALIBRACIÓN", "Ha ocurrido: " + e.getMessage());
+            AlertUtils.showErrorAlert("ERROR AL GUARDAR LA CALIBRACIÓN", "Ha ocurrido: " + e.getMessage());
         }
     }
 
@@ -161,7 +151,7 @@ public class CalibrateCameraController implements Initializable {
             patternSize = new Size(cols, rows);
             return true;
         } catch (Exception e) {
-            CustomAlert.showErrorAlert("Error en esquinas", "Ha ocurrido: " + e.getMessage());
+            AlertUtils.showErrorAlert("Error en esquinas", "Ha ocurrido: " + e.getMessage());
             return false;
         }
     }
@@ -172,7 +162,7 @@ public class CalibrateCameraController implements Initializable {
             if (squareSize <= 0) throw new IllegalArgumentException("El tamaño debe ser mayor que cero.");
             return true;
         } catch (Exception e) {
-            CustomAlert.showErrorAlert("Error en tamaño", "Ha ocurrido: " + e.getMessage());
+            AlertUtils.showErrorAlert("Error en tamaño", "Ha ocurrido: " + e.getMessage());
             return false;
         }
     }
@@ -195,18 +185,13 @@ public class CalibrateCameraController implements Initializable {
 
 
     private String getPathToSaveCalibration() {
-        FileChooser saver = new FileChooser();
-        saver.setTitle("Guardar archivo de calibración");
-
-        FileChooser.ExtensionFilter filtroJson = new FileChooser.ExtensionFilter("Archivos JSON (*.json)", "*.json");
-        saver.getExtensionFilters().add(filtroJson);
-
-        saver.setInitialFileName("calibration.json");
-        saver.setInitialDirectory(directoryImages);
-
         // Obtener la ventana actual
         Stage stage = (Stage) txtSize.getScene().getWindow();
-        File calibrationFile = saver.showSaveDialog(stage);
+        File calibrationFile = FileUtils.saveFile(stage,
+                "Guardar calibración de cámara",
+                "calibration_" + Instant.now().getEpochSecond(),
+                FileUtils.JSON_FILTER);
+
         // Si el usuario cancela la operación de guardado
         if (calibrationFile == null) return "";
 
@@ -217,19 +202,13 @@ public class CalibrateCameraController implements Initializable {
     }
 
 
-    /*
-     * Buscar ruta del archivo de las fotos para calibrar
-     * */
     public void searchDirectory() {
-        DirectoryChooser selecter = new DirectoryChooser();
-        selecter.setTitle("Seleccionar carpeta de imágenes");
 
         // Obtener la ventana actual
         Stage stage = (Stage) txtSize.getScene().getWindow();
-        directoryImages = selecter.showDialog(stage);
-
+        File directoryImages = FileUtils.findDirectory("Seleccionar carpeta con imágenes para calibrar", stage);
         if (!validateImages(directoryImages)) {
-            CustomAlert.showErrorAlert("ERROR en buscar imágenes",
+            AlertUtils.showErrorAlert("ERROR en buscar imágenes",
                     "No se ha encontrado ninguna imágen en la carpeta seleccionado. ");
             return;
         }
