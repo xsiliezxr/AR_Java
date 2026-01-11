@@ -5,6 +5,7 @@ import org.opencv.core.Mat;
 import org.opencv.core.MatOfByte;
 import org.opencv.imgcodecs.Imgcodecs;
 
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.awt.image.DataBufferByte;
@@ -14,9 +15,10 @@ import java.awt.image.DataBufferByte;
  * Al ser estática, no necesita instanciarse.
  */
 
-public class ImageUtil {
+public class ImageUtils {
 
-    private ImageUtil() {}
+    private ImageUtils() {
+    }
 
     /**
      * Convierte Mat (OpenCV) a Image (JavaFX) para la UI.
