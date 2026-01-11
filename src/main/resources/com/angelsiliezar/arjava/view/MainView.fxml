@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -75,23 +77,58 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Button fx:id="btnIdentify" alignment="CENTER" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" prefHeight="50.0" prefWidth="252.0" styleClass="button-action" text="Identificar&#10;Marcadores" textAlignment="CENTER" GridPane.rowIndex="2" />
-                  <Button fx:id="btnImage" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" prefHeight="33.0" prefWidth="251.0" styleClass="button-action" text="Dibujar&#10;Imágenes" textAlignment="CENTER" GridPane.rowIndex="1" />
-                  <Button fx:id="btnGif" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" onAction="#showDetect" styleClass="button-action" text="Dibujar&#10;Gifs" textAlignment="CENTER" />
-                  <Button fx:id="btnAxe3D" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" styleClass="button-action" text="Dibujar&#10;Ejes 3D" textAlignment="CENTER" GridPane.columnIndex="1" />
-                  <Button fx:id="btnModel" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" styleClass="button-action" text="Dibujar&#10;Modelos específicos" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                  <Button fx:id="btnAr" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" styleClass="button-action" text="Realidad&#10;Aumentada" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="2" />
                   <HBox alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="1">
                      <children>
                         <ImageView id="img-logo" fx:id="imgLogo" fitHeight="180.0" fitWidth="213.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../image/logo.png" />
+                              <Image url="@../images/logo.png" />
                            </image>
                         </ImageView>
                      </children>
                   </HBox>
-                  <Button fx:id="btnCube" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#showDetect" styleClass="button-action" text="Dibujar&#10;Cubos" textAlignment="CENTER" GridPane.columnIndex="2" />
                   <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openAllCam" styleClass="button-action" text="Abrir todos" textAlignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <ToggleButton fx:id="btnIdentify" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onIdentify" text="Identificar&#10;Marcadores" GridPane.rowIndex="2">
+                     <styleClass>
+                        <String fx:value="button-action" />
+                        <String fx:value="button" />
+                     </styleClass>
+                  </ToggleButton>
+                  <ToggleButton fx:id="btnImage" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onImage" text="Dibujar&#10;Imagen" GridPane.rowIndex="1">
+                     <styleClass>
+                        <String fx:value="button-action" />
+                        <String fx:value="button" />
+                     </styleClass>
+                  </ToggleButton>
+                  <ToggleButton fx:id="btnAxes" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAxes" text="Dibujar&#10;Ejes 3D" GridPane.columnIndex="1">
+                     <styleClass>
+                        <String fx:value="button-action" />
+                        <String fx:value="button" />
+                     </styleClass>
+                  </ToggleButton>
+                  <ToggleButton fx:id="btnAR" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onAR" text="Realidad&#10;Aumentada" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                     <styleClass>
+                        <String fx:value="button-action" />
+                        <String fx:value="button" />
+                     </styleClass>
+                  </ToggleButton>
+                  <ToggleButton fx:id="btnGif" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onGif" text="Dibujar&#10;Gif" textAlignment="CENTER">
+                     <styleClass>
+                        <String fx:value="button-action" />
+                        <String fx:value="button" />
+                     </styleClass>
+                  </ToggleButton>
+                  <ToggleButton fx:id="btnCube" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onCube" text="Dibujar&#10;Contorno Cubos" textAlignment="CENTER" GridPane.columnIndex="2">
+                     <styleClass>
+                        <String fx:value="button-action" />
+                        <String fx:value="button" />
+                     </styleClass>
+                  </ToggleButton>
+                  <ToggleButton fx:id="btnModels" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onModels" text="Dibujar&#10;Contorno Modelos" textAlignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                     <styleClass>
+                        <String fx:value="button-action" />
+                        <String fx:value="button" />
+                     </styleClass>
+                  </ToggleButton>
                </children>
                <padding>
                   <Insets bottom="40.0" left="90.0" right="90.0" top="40.0" />
