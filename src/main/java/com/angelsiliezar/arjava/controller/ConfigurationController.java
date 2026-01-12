@@ -1,16 +1,18 @@
 package com.angelsiliezar.arjava.controller;
 
-import com.angelsiliezar.arjava.util.CustomAlert;
-import com.angelsiliezar.arjava.util.LoadConfigCamera;
+import com.angelsiliezar.arjava.model.AppConfig;
+import com.angelsiliezar.arjava.util.AlertUtils;
+import com.angelsiliezar.arjava.util.ConfigUtils;
+import com.angelsiliezar.arjava.util.FileUtils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
-import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import org.opencv.core.Mat;
+import org.opencv.core.Size;
 import org.opencv.objdetect.Dictionary;
 import org.opencv.objdetect.Objdetect;
 import org.opencv.videoio.VideoCapture;
@@ -18,6 +20,7 @@ import org.opencv.videoio.VideoCapture;
 import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.function.Consumer;
 
 public class ConfigurationController implements Initializable {
 
@@ -26,22 +29,31 @@ public class ConfigurationController implements Initializable {
     private MenuButton mbtnDictionary;
     @FXML
     private TextField txtCamera, txtSize, txtPathCalibration;
-    private float sizeMarker;
+    private float markerSize;
     private Dictionary dictionary = Objdetect.getPredefinedDictionary(Objdetect.DICT_6X6_250);
+    private Mat cameraMatrix;
+    private Mat distCoeffs;
+    private Size frameSize;
+    // Callback de configuración
+    private Consumer<AppConfig> onConfigured;
+
+    // Escuchar cuando la configuración esté lista
+    public void setOnConfigReady(Consumer<AppConfig> listener) {
+        this.onConfigured = listener;
+    }
 
     @Override
-    public void initialize(URL url, ResourceBundle rb) {
-    }
+    public void initialize(URL url, ResourceBundle rb) {}
 
     private boolean validateSize() {
         try {
             // Validar que no sea negativo o cero
             float size = Float.parseFloat(txtSize.getText());
             if (size <= 0) throw new Exception("Tamaño inválido");
-            sizeMarker = size;
+            markerSize = size;
             return true;
         } catch (Exception e) {
-            CustomAlert.showErrorAlert("ERROR en tamaño", "Ha ocurrido: " + e.getMessage());
+            AlertUtils.showErrorAlert("ERROR en tamaño", "Ha ocurrido: " + e.getMessage());
             return false;
         }
     }
@@ -60,21 +72,20 @@ public class ConfigurationController implements Initializable {
             return true;
 
         } catch (Exception e) {
-            CustomAlert.showErrorAlert("ERROR con la cámara", "Ha ocurrido: " + e.getMessage());
+            AlertUtils.showErrorAlert("ERROR con la cámara", "Ha ocurrido: " + e.getMessage());
             return false;
         }
     }
 
     private boolean validateCalibrationFile(File calibration) {
         try {
-
-            Mat cameraMatrix = new Mat();
-            Mat distCoeffs = new Mat();
-            LoadConfigCamera.loadFromJson(calibration, cameraMatrix, distCoeffs);
+            cameraMatrix = new Mat();
+            distCoeffs = new Mat();
+            frameSize = ConfigUtils.loadFromJson(calibration, cameraMatrix, distCoeffs);
 
             return true;
         } catch (Exception e) {
-            CustomAlert.showErrorAlert("Error al cargar la calibración", "Ha ocurrido: " + e.getMessage());
+            AlertUtils.showErrorAlert("Error al cargar la calibración", "Ha ocurrido: " + e.getMessage());
             return false;
         }
     }
@@ -108,15 +119,9 @@ public class ConfigurationController implements Initializable {
      * Buscar ruta del archivo de calibración
      * */
     public void searchFile() {
-        FileChooser selecter = new FileChooser();
-        selecter.setTitle("Seleccionar archivo de calibración");
-        // Filtro para solo mostrar archivos .json
-        selecter.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Archivos JSON (*.json)", "*.json")
-        );
         // Obtener la ventana actual
         Stage stage = (Stage) txtCamera.getScene().getWindow();
-        File selectedFile = selecter.showOpenDialog(stage);
+        File selectedFile = FileUtils.findFile(stage, "Buscar archivo de calibración", FileUtils.JSON_FILTER);
 
         // Validar si se seleccionó un archivo y es válido
         if (selectedFile == null || !validateCalibrationFile(selectedFile)) return;
@@ -127,11 +132,13 @@ public class ConfigurationController implements Initializable {
         // Si ocurrio un error salir del método
         if (!validateCamera() || !validateSize()) return;
 
-        /*MarkerDetectorUser detector = new MarkerDetectorUser(camera, dictionary, path);
-        ThreadCamera thread1 = new ThreadCamera(detector);
-        detector.setThread(thread1);
-        thread1.start();*/
-
-        CustomAlert.showInfoAlert("Éxito", "¡Se ha configurado con éxito!");
+        if (distCoeffs == null || cameraMatrix == null) {
+            AlertUtils.showErrorAlert("Error de calibración", "Debe seleccionar un archivo de calibración válido.");
+            return;
+        }
+        // Crear la configuración de la aplicación
+        AppConfig config = new AppConfig(camera, markerSize, dictionary, cameraMatrix, distCoeffs,frameSize);
+        // Llamar el callback si existe
+        if (onConfigured != null) onConfigured.accept(config);
     }
 }
